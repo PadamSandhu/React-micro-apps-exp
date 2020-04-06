@@ -1,0 +1,14 @@
+module.exports = {
+  presets: [
+    [
+      '@babel/preset-env',
+      {
+        targets: {
+          node: 'current',
+          browsers: ['>0.25%', 'not dead', 'not ie 11']
+        }
+      }
+    ],
+    '@babel/preset-react'
+  ]
+};
