@@ -1,0 +1,59 @@
+digraph ReactMicroApps {
+  rankdir=TB;
+  bgcolor="#ffffff";
+  pad="0.32";
+  nodesep=0.45;
+  ranksep=0.52;
+  fontname="Verdana";
+  node [fontname="Verdana", fontsize=10, style=filled, fillcolor="#ffffff", color="#2d3748", fontcolor="#1a202c", penwidth=1.4];
+  edge [fontname="Verdana", fontsize=8.5, color="#4a5568", fontcolor="#2d3748"];
+
+  subgraph cluster_shell {
+    label="Container Shell (Rollup Runtime Composition)";
+    style="rounded,filled";
+    fillcolor="#fff5f5";
+    color="#e53e3e";
+    fontcolor="#9b2c2c";
+    fontsize=10.5;
+
+    host [shape=tab, fillcolor="#ffffff", color="#e53e3e", label="HostShell.js\nheaderSlot + contentSlot"];
+    orch [shape=tab, fillcolor="#ffffff", color="#e53e3e", label="orchestrator.js + registry.js\nSwap Route (/catalog <-> /orders)"];
+  }
+
+  subgraph cluster_apps {
+    label="Micro-Apps";
+    labeljust="l";
+    style="rounded,filled";
+    fillcolor="#f0fff4";
+    color="#38a169";
+    fontcolor="#22543d";
+    fontsize=10.5;
+
+    header [shape=component, fillcolor="#ffffff", color="#38a169", label="apps/header\nPersistent Top Nav"];
+    catalog [shape=component, fillcolor="#ffffff", color="#38a169", label="apps/catalog\nCatalog View"];
+    orders [shape=component, fillcolor="#ffffff", color="#38a169", label="apps/orders\nOrders View"];
+  }
+
+  subgraph cluster_shared {
+    label="Shared Runtime Contracts (shared/)";
+    labelloc="b";
+    style="rounded,filled";
+    fillcolor="#ebf8ff";
+    color="#3182ce";
+    fontcolor="#2a4365";
+    fontsize=10.5;
+
+    eb [shape=tab, fillcolor="#fff5f5", color="#e53e3e", fontcolor="#9b2c2c", label="errorBoundary.js\nPer-App Fault Isolation"];
+    bus [shape=component, fillcolor="#ffffff", color="#3182ce", fontcolor="#2a4365", label="eventBus.js\nCross-App Pub/Sub Events"];
+  }
+
+  host -> header [label="mount once", color="#e53e3e"];
+  host -> orch [color="#e53e3e"];
+  orch -> catalog [label="/catalog", color="#38a169"];
+  orch -> orders [label="/orders", style=dashed, color="#38a169"];
+  header -> bus [dir=both, style=dotted, color="#3182ce"];
+  catalog -> bus [dir=both, style=dotted, color="#3182ce"];
+  orders -> bus [dir=both, style=dotted, color="#3182ce"];
+  eb -> catalog [style=dashed, label="guards", color="#e53e3e"];
+  eb -> orders [style=dashed, label="guards", color="#e53e3e"];
+}

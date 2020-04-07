@@ -1,33 +1,18 @@
 # React Micro-Apps Runtime Composition
 
-Allows separate React 16.13 applications to be composed at runtime into a single browser shell sharing a common top navigation bar. Only the main content area is swapped out as the user navigates between the catalog and orders views. An event bus allows events to be raised and listened for between the applications, and an error boundary catches any errors thrown in a child application.
+![Rollup](https://img.shields.io/badge/bundler-Rollup-E53E3E?style=flat) ![React 16.13](https://img.shields.io/badge/React-16.13-38A169?style=flat)
 
-## Quick Start
+This demonstrates mounting several React 16.13 apps independently within a common browser shell, and leaving the main navigation mounted. Only the current app's root element is unmounted and remounted when navigating between catalog and orders. A simple in-memory pub-sub bus is used to communicate events, for example adding to basket or changing number of orders, between apps.
+
+![Micro-frontend host shell, lifecycle orchestrator, and event bus composition](docs/architecture.svg)
+
+## Error isolation & local Rollup build
+
+All apps are wrapped in a React `ErrorBoundary`, so an error rendering any app will only affect that app's pane. Copy `.env.example` to `.env` to set `HOST` and `PORT`, defaulting to `127.0.0.1` and `3000`. Then build and serve the apps, or run tests:
 
 ```bash
 cp .env.example .env
 npm install
 npm test
-npm run build
 npm start
 ```
-
-## Scripts
-
-| Script | Command |
-| --- | --- |
-| `npm run build` | `rollup -c rollup.config.js` |
-| `npm start` | `npm run build && node scripts/serve.js` |
-| `npm run serve` | `node scripts/serve.js` |
-| `npm test` | `jest --runInBand` |
-
-## Environment
-
-```ini
-PORT=3000
-HOST=127.0.0.1
-```
-
-## License
-
-MIT
